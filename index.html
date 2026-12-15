@@ -158,26 +158,27 @@
         <main class="docs">
             <h2>使用说明</h2>
             <p>直接将 GitHub 的文件链接粘贴到上方输入框点击下载，或手动拼接在当前域名之后。</p>
-            
-            <h2>合法输入示例</h2>
-            <p>注意，不支持项目文件夹。</p>
-            <ul>
-                <li><strong>Releases 源码:</strong> <code>https://github.com/.../archive/refs/heads/v0.1.0.tar.gz</code></li>
-                <li><strong>Releases 文件:</strong> <code>https://github.com/.../releases/download/v0.1.0/example.apk</code></li>
-                <li><strong>分支文件:</strong> <code>https://github.com/.../blob/master/index.js</code></li>
-                <li><strong>Raw 文件:</strong> <code>https://raw.githubusercontent.com/.../refs/heads/master/README.md</code></li>
-                <li><strong>gist 文件:</strong> <code>https://gist.githubusercontent.com/.../raw/config.json</code></li>
-                <li><strong>仓库打包:</strong> <code>https://github.com/.../archive/master.zip</code></li>
-            </ul>
 
-            <h2>命令行使用</h2>
-            <p>在终端中，直接在命令的地址前加上本站域名。</p>
-            <ul>
-                <li><strong>git clone:</strong> <code>git clone https://<span class="dynamic-host">ghproxy.com</span>/https://github.com/user/repo.git</code></li>
-                <li><strong>wget:</strong> <code>wget https://<span class="dynamic-host">ghproxy.com</span>/https://github.com/.../archive/refs/tags/v0.1.0.zip</code></li>
-                <li><strong>curl:</strong> <code>curl -LO https://<span class="dynamic-host">ghproxy.com</span>/https://github.com/.../archive/refs/tags/v0.1.0.zip</code></li>
-                <li><strong>私有仓库:</strong> <code>git clone https://user:TOKEN@<span class="dynamic-host">ghproxy.com</span>/https://github.com/user/repo.git</code></li>
-            </ul>
+            <h2>支持代理的链接类型</h2>
+            <p>支持直接下载和拉取的 GitHub 资源链接，<strong>不支持</strong>仓库主页、普通网页浏览或单个项目文件夹直接打包。</p>
+                <ul>
+                    <li><strong>Release 发行包与源码包：</strong> <code>https://github.com/用户/仓库/releases/download/标签/文件名</code> 或 <code>.../archive/refs/tags/标签.zip</code></li>
+                    <li><strong>仓库源码归档：</strong> <code>https://github.com/用户/仓库/archive/refs/heads/分支.tar.gz</code></li>
+                    <li><strong>单文件查看/下载：</strong> <code>https://github.com/用户/仓库/blob/分支/文件路径</code> 或 <code>.../raw/分支/文件路径</code></li>
+                    <li><strong>Raw / Gist / 媒体与下载直链：</strong> <code>https://raw.githubusercontent.com/...</code>、<code>https://gist.githubusercontent.com/...</code> 等文件直链</li>
+                    <li><strong>Git 克隆与元数据：</strong> <code>https://github.com/用户/仓库.git</code> 及相关 <code>info/</code>、<code>git-</code> 路径</li>
+                </ul>
+            <p class="hint">提示：部分 Release 资产或归档在跳转后会落在对象存储或源码归档域名上，只要是对应资源直链均可直接拼接代理前缀使用。</p>
+            
+            <h2>使用方法</h2>
+            <p>在原有 GitHub 地址前加上 <code>https://<span class="dynamic-host">ghproxy.com</span>/</code> 即可：</p>
+                <ul>
+                    <li><strong>浏览器 / 下载器直链：</strong> <code>https://<span class="dynamic-host">ghproxy.com</span>/https://github.com/用户/仓库/releases/download/v1.0.0/app.zip</code></li>
+                    <li><strong>git clone：</strong> <code>git clone https://<span class="dynamic-host">ghproxy.com</span>/https://github.com/用户/仓库.git</code></li>
+                    <li><strong>wget / curl：</strong> <code>curl -LO https://<span class="dynamic-host">ghproxy.com</span>/https://github.com/用户/仓库/archive/refs/tags/v1.0.0.zip</code></li>
+                    <li><strong>带 Token 访问：</strong> <code>git clone https://<span class="dynamic-host">ghproxy.com</span>/https://user:TOKEN@github.com/用户/仓库.git</code>（注：常见代理前缀写法是把完整目标 URL 接在代理域名后）</li>
+                </ul>
+
             
             <h2>捐赠</h2>
             <p>本服务不接受任何赞助。请赞助原项目开发者。</p>
