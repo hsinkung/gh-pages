@@ -5,14 +5,15 @@ const Config = {
     jsdelivr: 0
 }
 
-// 原始 gh-proxy 的正则表达式
-const exp1 = /^(?:https?:\/\/)?github\.com\/.+?\/.+?\/(?:releases|archive)\/.*$/i
-const exp2 = /^(?:https?:\/\/)?github\.com\/.+?\/.+?\/(?:blob|raw)\/.*$/i
-const exp3 = /^(?:https?:\/\/)?github\.com\/.+?\/.+?\/(?:info|git-).*$/i
-const exp4 = /^(?:https?:\/\/)?raw\.(?:githubusercontent|github)\.com\/.+?\/.+?\/.+?\/.+$/i
-const exp5 = /^(?:https?:\/\/)?gist\.(?:githubusercontent|github)\.com\/.+?\/.+?\/.+$/i
-const exp6 = /^(?:https?:\/\/)?github\.com\/.+?\/.+?\/tags.*$/i
-const exp_list = [exp1, exp2, exp3, exp4, exp5, exp6]
+
+// 1. github.com 常见仓库资源与发行包/归档/Git 协议路径
+const exp1 = /^(?:https?:\/\/)?github\.com\/[^/]+\/[^/]+\/(?:releases|archive|blob|raw|info|git-|tags)(?:\/.*|[?#].*)?$/i
+// 2. raw / gist / media 内容域名
+const exp2 = /^(?:https?:\/\/)?(?:raw|gist|media)\.githubusercontent\.com\/.+$/i
+// 3. Release 真实文件托管与源码归档下载域名
+const exp3 = /^(?:https?:\/\/)?(?:objects\.githubusercontent\.com|github-releases\.githubusercontent\.com|codeload\.github\.com)\/.+$/i
+const exp_list = [exp1, exp2, exp3]
+
 
 const PREFLIGHT_INIT = {
     status: 204,
