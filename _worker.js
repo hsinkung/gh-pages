@@ -8,11 +8,19 @@ const Config = {
 
 // 1. github.com 常见仓库资源与发行包/归档/Git 协议路径
 const exp1 = /^(?:https?:\/\/)?github\.com\/[^/]+\/[^/]+\/(?:releases|archive|blob|raw|info|git-|tags)(?:\/.*|[?#].*)?$/i
+
 // 2. raw / gist / media 内容域名
 const exp2 = /^(?:https?:\/\/)?(?:raw|gist|media)\.githubusercontent\.com\/.+$/i
+
 // 3. Release 真实文件托管与源码归档下载域名
 const exp3 = /^(?:https?:\/\/)?(?:objects\.githubusercontent\.com|github-releases\.githubusercontent\.com|codeload\.github\.com)\/.+$/i
-const exp_list = [exp1, exp2, exp3]
+
+// 4. GitHub REST API 域名（按需放行仓库/目录/Tree/Release 等查询接口）
+const exp4 = /^(?:https?:\/\/)?api\.github\.com\/(?:repos\/[^/]+\/[^/]+(?:\/.*)?|users\/[^/]+(?:\/.*)?|orgs\/[^/]+(?:\/.*)?|search\/.*)(?:[?#].*)?$/i
+// 如果在调试阶段希望 api.github.com 的所有路径都能走代理
+// const exp4 = /^(?:https?:\/\/)?api\.github\.com\/.+$/i
+
+const exp_list = [exp1, exp2, exp3, exp4]
 
 
 const PREFLIGHT_INIT = {
